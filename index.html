@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Tails Pet Care | Loving, Reliable Pet Care in Maple Grove</title>
+  <meta name="description" content="Dog walking, pet sitting, drop-in visits, overnight boarding, grooming, and pet transportation in Maple Grove & Greater Metro neighborhoods." />
+
+  <!-- Google Fonts: Nunito (friendly rounded headings) & Plus Jakarta Sans (clean legible body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Nunito', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFFDF9',
+              100: '#FFFBF5',
+              200: '#FDF6EB',
+              300: '#F7EBDA',
+            },
+            charcoal: {
+              700: '#4A5054',
+              800: '#2D3134',
+              900: '#1E2124',
+            },
+            tealbrand: {
+              50: '#EEF8F8',
+              100: '#D4EEEE',
+              500: '#2A9D8F',
+              600: '#1E7E83',
+              700: '#166368',
+            },
+            coral: {
+              50: '#FFF3EE',
+              100: '#FFE2D6',
+              400: '#F79266',
+              500: '#F47C48',
+              600: '#E76F51',
+            }
+          },
+          boxShadow: {
+            'warm': '0 10px 30px -5px rgba(45, 49, 52, 0.06), 0 4px 12px -2px rgba(244, 124, 72, 0.05)',
+            'warm-lg': '0 20px 45px -10px rgba(30, 126, 131, 0.12), 0 8px 20px -6px rgba(45, 49, 52, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth page fade transition */
+    .page-view {
+      animation: pageFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle paw pattern accent for hero & banners */
+    .paw-bg {
+      background-image: radial-gradient(rgba(30, 126, 131, 0.08) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom accordion transition */
+    .faq-content {
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+    }
+
+    /* Hide scrollbar on horizontal pill strips while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream-100 text-charcoal-800 font-sans antialiased selection:bg-tealbrand-100 selection:text-tealbrand-700 flex flex-col min-h-screen">
+
+  <!-- Toast Notification Banner (Non-blocking UI alert replacement) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0 max-w-sm">
+    <div class="bg-charcoal-800 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-white/10">
+      <span id="toast-icon" class="w-7 h-7 rounded-full bg-tealbrand-500 flex items-center justify-center shrink-0 text-white text-sm font-bold">✓</span>
+      <p id="toast-message" class="text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Sticky Responsive Header -->
+  <header class="sticky top-0 z-40 bg-cream-100/95 backdrop-blur-md border-b border-cream-300/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-tealbrand-500 to-tealbrand-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <!-- Custom Paw + Heart SVG Logo -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8.35 3C9.53 2.83 10.78 4.12 11.14 5.9C11.5 7.67 10.85 9.25 9.67 9.43C8.5 9.61 7.24 8.32 6.88 6.54C6.52 4.77 7.17 3.19 8.35 3ZM15.65 3C16.83 3.19 17.48 4.77 17.12 6.54C16.76 8.32 15.5 9.61 14.33 9.43C13.15 9.25 12.5 7.67 12.86 5.9C13.22 4.12 14.47 2.83 15.65 3ZM3.75 7.75C4.88 7.36 6.32 8.36 6.97 10C7.62 11.63 7.24 13.27 6.11 13.66C4.98 14.05 3.54 13.05 2.89 11.41C2.24 9.78 2.62 8.14 3.75 7.75ZM20.25 7.75C21.38 8.14 21.76 9.78 21.11 11.41C20.46 13.05 19.02 14.05 17.89 13.66C16.76 13.27 16.38 11.63 17.03 10C17.68 8.36 19.12 7.36 20.25 7.75ZM12 11.2C14.75 11.2 17.9 14.1 18.45 17.1C18.92 19.65 17.15 21 15.1 21C13.85 21 12.95 20.45 12 20.45C11.05 20.45 10.15 21 8.9 21C6.85 21 5.08 19.65 5.55 17.1C6.1 14.1 9.25 11.2 12 11.2Z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-charcoal-800 block leading-none">
+              Happy Tails
+            </span>
+            <span class="text-xs font-semibold tracking-wider uppercase text-tealbrand-600">Pet Care &amp; Sitting</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-2" aria-label="Primary Navigation">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-4 py-2 rounded-full text-sm font-semibold transition-colors">
+            Home
+          </button>
+          <button onclick="navigateTo('services')" data-nav="services" class="nav-link px-4 py-2 rounded-full text-sm font-semibold transition-colors">
+            Services &amp; Pricing
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-4 py-2 rounded-full text-sm font-semibold transition-colors">
+            About &amp; Caregivers
+          </button>
+          <button onclick="navigateTo('booking')" data-nav="booking" class="nav-link px-4 py-2 rounded-full text-sm font-semibold transition-colors">
+            Booking
+          </button>
+        </nav>
+
+        <!-- Desktop Persistent CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('booking')" class="bg-coral-500 hover:bg-coral-600 active:scale-[0.98] text-white font-display font-bold text-sm sm:text-base px-5 py-2.5 sm:px-6 sm:py-3 rounded-full shadow-md shadow-coral-500/25 transition-all flex items-center gap-2">
+            <span>Book a Service</span>
+            <svg class="w-4 h-4 hidden sm:inline" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-2xl bg-cream-200 text-charcoal-800 hover:bg-cream-300 transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-cream-300 px-4 pt-2 pb-6 shadow-lg">
+      <div class="flex flex-col space-y-1.5">
+        <button onclick="navigateTo('home'); toggleMobileMenu(false)" data-nav-mobile="home" class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl font-semibold text-base transition-colors">
+          Home
+        </button>
+        <button onclick="navigateTo('services'); toggleMobileMenu(false)" data-nav-mobile="services" class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl font-semibold text-base transition-colors">
+          Services &amp; Estimator
+        </button>
+        <button onclick="navigateTo('about'); toggleMobileMenu(false)" data-nav-mobile="about" class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl font-semibold text-base transition-colors">
+          About &amp; Safety Standards
+        </button>
+        <button onclick="navigateTo('booking'); toggleMobileMenu(false)" data-nav-mobile="booking" class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl font-semibold text-base transition-colors">
+          Book a Service
+        </button>
+      </div>
+      <div class="mt-4 pt-4 border-t border-cream-300 flex items-center justify-between text-xs text-charcoal-700 px-2">
+        <span>Serving Maple Grove &amp; Nearby</span>
+        <span class="font-semibold text-tealbrand-600">(555) 234-8245</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Page Outlet -->
+  <main id="app-content" class="flex-grow"></main>
+
+  <!-- Global Footer -->
+  <footer class="bg-charcoal-800 text-cream-200 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand Column -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-2xl bg-tealbrand-500 flex items-center justify-center text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8.35 3C9.53 2.83 10.78 4.12 11.14 5.9C11.5 7.67 10.85 9.25 9.67 9.43C8.5 9.61 7.24 8.32 6.88 6.54C6.52 4.77 7.17 3.19 8.35 3ZM15.65 3C16.83 3.19 17.48 4.77 17.12 6.54C16.76 8.32 15.5 9.61 14.33 9.43C13.15 9.25 12.5 7.67 12.86 5.9C13.22 4.12 14.47 2.83 15.65 3ZM3.75 7.75C4.88 7.36 6.32 8.36 6.97 10C7.62 11.63 7.24 13.27 6.11 13.66C4.98 14.05 3.54 13.05 2.89 11.41C2.24 9.78 2.62 8.14 3.75 7.75ZM20.25 7.75C21.38 8.14 21.76 9.78 21.11 11.41C20.46 13.05 19.02 14.05 17.89 13.66C16.76 13.27 16.38 11.63 17.03 10C17.68 8.36 19.12 7.36 20.25 7.75ZM12 11.2C14.75 11.2 17.9 14.1 18.45 17.1C18.92 19.65 17.15 21 15.1 21C13.85 21 12.95 20.45 12 20.45C11.05 20.45 10.15 21 8.9 21C6.85 21 5.08 19.65 5.55 17.1C6.1 14.1 9.25 11.2 12 11.2Z"/>
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-xl text-white">Happy Tails Pet Care</span>
+          </div>
+          <p class="text-sm text-cream-300/80 leading-relaxed mb-4">
+            Warm, dependable, GPS-tracked care for dogs, cats, and small pets across Maple Grove and surrounding neighborhoods.
+          </p>
+          <div class="inline-flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-full text-xs font-semibold text-tealbrand-100">
+            <span class="w-2 h-2 rounded-full bg-tealbrand-500 animate-pulse"></span>
+            Insured, Bonded &amp; Pet CPR Certified
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="font-display font-bold text-white text-base mb-4">Explore</h3>
+          <ul class="space-y-2.5 text-sm text-cream-300/85">
+            <li><button onclick="navigateTo('home')" class="hover:text-coral-400 transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-coral-400 transition-colors">Services &amp; Pricing</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-coral-400 transition-colors">Our Story &amp; Team</button></li>
+            <li><button onclick="navigateTo('booking')" class="hover:text-coral-400 transition-colors">Book a Visit</button></li>
+          </ul>
+        </div>
+
+        <!-- Services Links -->
+        <div>
+          <h3 class="font-display font-bold text-white text-base mb-4">Pet Care Services</h3>
+          <ul class="space-y-2.5 text-sm text-cream-300/85">
+            <li><button onclick="startBookingWithService('walking')" class="hover:text-coral-400 transition-colors">Daily Dog Walking</button></li>
+            <li><button onclick="startBookingWithService('sitting')" class="hover:text-coral-400 transition-colors">In-Home Pet Sitting</button></li>
+            <li><button onclick="startBookingWithService('dropin')" class="hover:text-coral-400 transition-colors">Cat &amp; Small Pet Drop-Ins</button></li>
+            <li><button onclick="startBookingWithService('boarding')" class="hover:text-coral-400 transition-colors">Cage-Free Overnight Boarding</button></li>
+            <li><button onclick="startBookingWithService('grooming')" class="hover:text-coral-400 transition-colors">Gentle Spa Grooming</button></li>
+            <li><button onclick="startBookingWithService('transport')" class="hover:text-coral-400 transition-colors">Pet Taxi &amp; Vet Transport</button></li>
+          </ul>
+        </div>
+
+        <!-- Service Area & Contact -->
+        <div>
+          <h3 class="font-display font-bold text-white text-base mb-4">Local Coverage</h3>
+          <p class="text-sm text-cream-300/85 mb-3">
+            Serving Maple Grove, Oakwood, Riverview, Brookside, Downtown, &amp; Westside.
+          </p>
+          <p class="text-sm text-cream-300/85 mb-1">
+            <strong class="text-white">Hours:</strong> 6:30 AM – 9:30 PM Daily
+          </p>
+          <p class="text-sm text-cream-300/85 mb-4">
+            <strong class="text-white">Care Desk:</strong> hello@happytailspetcare.local
+          </p>
+          <button onclick="navigateTo('booking')" class="w-full bg-tealbrand-500 hover:bg-tealbrand-600 text-white font-display font-bold text-sm py-3 px-5 rounded-full transition-colors">
+            Schedule a Free Meet &amp; Greet
+          </button>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-300/60 gap-3">
+        <p>© 2026 Happy Tails Pet Care LLC. All rights reserved.</p>
+        <p>Made with love for dogs, cats, bunnies, guinea pigs &amp; feathered friends.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic & State Management -->
+  <script>
+    // ==========================================
+    // 1. DATA STORE (Services, Caregivers, FAQs, Areas)
+    // ==========================================
+    const SERVICES_DATA = [
+      {
+        id: 'walking',
+        name: 'Dog Walking',
+        shortDesc: 'GPS-tracked neighborhood walks tailored to your pup’s pace, sniff style, and energy level.',
+        fullDesc: 'One-on-one or household-only walks with fresh water refill, paw wipe-down, treat reward, and a live GPS map + photo report card after every stroll.',
+        basePrice: 25,
+        priceLabel: 'Starting at $25',
+        durations: [
+          { id: '30m', label: '30 Mins', multiplier: 1.0, price: 25 },
+          { id: '45m', label: '45 Mins', multiplier: 1.32, price: 33 },
+          { id: '60m', label: '60 Mins', multiplier: 1.6, price: 40 }
+        ],
+        defaultDuration: '30m',
+        pets: ['Dogs'],
+        badgeColor: 'bg-tealbrand-50 text-tealbrand-700',
+        image: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=80',
+        iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+      },
+      {
+        id: 'sitting',
+        name: 'Pet Sitting',
+        shortDesc: 'Dedicated in-home companionship keeping your pets comfortable in their familiar environment.',
+        fullDesc: 'Extended daytime or full-day care right in your home. Includes feeding routines, playtime, yard breaks, mail bring-in, plant watering, and medication administration.',
+        basePrice: 65,
+        priceLabel: 'Starting at $65',
+        durations: [
+          { id: 'half', label: 'Half-Day (4 hrs)', multiplier: 1.0, price: 65 },
+          { id: 'full', label: 'Full-Day (8 hrs)', multiplier: 1.69, price: 110 }
+        ],
+        defaultDuration: 'half',
+        pets: ['Dogs', 'Cats', 'Small Pets'],
+        badgeColor: 'bg-coral-50 text-coral-600',
+        image: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80',
+        iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`
+      },
+      {
+        id: 'dropin',
+        name: 'Drop-In Visits',
+        shortDesc: 'Quick, cheerful check-ins for meals, litter/habitat refreshes, potty breaks, and cuddles.',
+        fullDesc: 'Ideal for cats, rabbits, guinea pigs, birds, and puppies. We refresh food and water, scoop litter or tidy habitats, administer meds, and send plenty of photos.',
+        basePrice: 22,
+        priceLabel: 'Starting at $22',
+        durations: [
+          { id: '20m', label: '20 Mins', multiplier: 1.0, price: 22 },
+          { id: '30m', label: '30 Mins', multiplier: 1.27, price: 28 },
+          { id: '45m', label: '45 Mins', multiplier: 1.64, price: 36 }
+        ],
+        defaultDuration: '20m',
+        pets: ['Dogs', 'Cats', 'Small Pets'],
+        badgeColor: 'bg-tealbrand-50 text-tealbrand-700',
+        image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80',
+        iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+      },
+      {
+        id: 'boarding',
+        name: 'Overnight Boarding',
+        shortDesc: 'Cozy, cage-free overnight stays in a vetted caregiver’s pet-friendly home.',
+        fullDesc: 'Your pet sleeps comfortably inside a loving caregiver’s home—never a cold kennel. Includes evening & morning walks, bedtime snuggles, and daily video updates.',
+        basePrice: 75,
+        priceLabel: 'Starting at $75/night',
+        durations: [
+          { id: '1n', label: '1 Night', multiplier: 1.0, price: 75 },
+          { id: '2n', label: 'Weekend (2 Nights)', multiplier: 2.0, price: 150 },
+          { id: '5n', label: '5 Nights (5% Off)', multiplier: 4.75, price: 356 }
+        ],
+        defaultDuration: '1n',
+        pets: ['Dogs', 'Cats', 'Small Pets'],
+        badgeColor: 'bg-coral-50 text-coral-600',
+        image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80',
+        iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`
+      },
+      {
+        id: 'grooming',
+        name: 'Grooming',
+        shortDesc: 'Low-stress bath, brush-out, sanitary trim, ear cleaning, and gentle nail care.',
+        fullDesc: 'Fear-free grooming using hypoallergenic oatmeal shampoos and soothing dryers. Available for dogs, long-haired cats, and bunny nail/coat care.',
+        basePrice: 55,
+        priceLabel: 'Starting at $55',
+        durations: [
+          { id: 'tidy', label: 'Bath & Nail Tidy', multiplier: 1.0, price: 55 },
+          { id: 'full', label: 'Full Breed Groom', multiplier: 1.55, price: 85 }
+        ],
+        defaultDuration: 'tidy',
+        pets: ['Dogs', 'Cats', 'Small Pets'],
+        badgeColor: 'bg-tealbrand-50 text-tealbrand-700',
+        image: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80',
+        iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`
+      },
+      {
+        id: 'transport',
+        name: 'Basic Pet Transportation',
+        shortDesc: 'Safe, climate-controlled door-to-door rides to vet visits, groomers, or daycare.',
+        fullDesc: 'Secured crash-tested carriers or seatbelt harnesses in sanitized vehicles. Our caregiver can even wait with your pet during routine vet checkups upon request.',
+        basePrice: 30,
+        priceLabel: 'Starting at $30',
+        durations: [
+          { id: 'oneway', label: 'One-Way Ride', multiplier: 1.0, price: 30 },
+          { id: 'round', label: 'Round-Trip + Wait', multiplier: 1.83, price: 55 }
+        ],
+        defaultDuration: 'oneway',
+        pets: ['Dogs', 'Cats', 'Small Pets'],
+        badgeColor: 'bg-coral-50 text-coral-600',
+        image: 'https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=800&q=80',
+        iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>`
+      }
+    ];
+
+    const CAREGIVERS_DATA = [
+      {
+        name: 'Hannah Brooks',
+        role: 'Founder & Lead Dog Walker',
+        experience: '9 Years Experience',
+        specialty: 'Senior Dogs & Leash Reactivity',
+        certs: ['Pet First Aid & CPR', 'Fear-Free Certified'],
+        bio: 'Hannah started Happy Tails after working as a veterinary technician. She specializes in patient, confidence-building walks for shy pups and gentle mobility care for seniors.',
+        photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Marcus Delgado',
+        role: 'Overnight Boarding & Adventure Host',
+        experience: '6 Years Experience',
+        specialty: 'High-Energy Breeds & Overnight Care',
+        certs: ['Pet CPR Certified', 'Canine Body Language Pro'],
+        bio: 'With a fenced backyard in Oakwood and a calm home routine, Marcus hosts cage-free overnight guests and leads energetic trail walks along Riverview Park.',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Claire Lin',
+        role: 'Feline & Small Pet Specialist',
+        experience: '7 Years Experience',
+        specialty: 'Cats, Rabbits, Guinea Pigs & Birds',
+        certs: ['Fear-Free Feline Certified', 'Exotic Diet & Meds'],
+        bio: 'Claire understands that cats and small pets thrive on quiet predictability. From insulin injections to fresh bunny greens and enrichment play, she treats every critter like royalty.',
+        photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Elena Rostova',
+        role: 'Gentle Stylist & Pet Taxi Lead',
+        experience: '8 Years Experience',
+        specialty: 'Low-Stress Grooming & Vet Transport',
+        certs: ['Master Pet Groomer', 'Pet First Aid & CPR'],
+        bio: 'Elena turns bath time into a soothing spa session with zero cage drying. She also leads safe, punctual vet and airport shuttle rides for busy families.',
+        photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    const TESTIMONIALS_DATA = [
+      {
+        owner: 'Sarah & David M.',
+        neighborhood: 'Oakwood',
+        petInfo: 'Barnaby (Golden Retriever, 4 yrs)',
+        service: 'Daily Dog Walking',
+        quote: 'Getting a GPS map and a smiling photo of Barnaby every afternoon while we are at the office gives us total peace of mind. Hannah notices every little detail!',
+        avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80'
+      },
+      {
+        owner: 'Priya K.',
+        neighborhood: 'Maple Grove',
+        petInfo: 'Mochi & Pip (Indoor Cats + Holland Lop Bunny)',
+        service: 'Drop-In Visits',
+        quote: 'Most sitters only know dogs, so finding Claire who knows exact hay portions for our rabbit AND patiently wins over our shy tuxedo cat has been a lifesaver.',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
+      },
+      {
+        owner: 'Jordan T.',
+        neighborhood: 'Riverview',
+        petInfo: 'Scout (Rescue Beagle Mix)',
+        service: 'Overnight Boarding & Grooming',
+        quote: 'Scout used to shake at traditional kennels. With Happy Tails overnight boarding, he curled right up on Marcus’s sofa and came home freshly bathed and happy.',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'
+      }
+    ];
+
+    const FAQS_DATA = [
+      {
+        q: 'Do you offer a free Meet & Greet before our first booking?',
+        a: 'Yes! Every new family receives a complimentary 20-minute in-home Meet & Greet with your assigned primary caregiver so your pets can sniff, say hello, and feel completely comfortable before service begins.'
+      },
+      {
+        q: 'How do I receive updates while you are with my pet?',
+        a: 'After every walk, drop-in, or grooming session, you receive a digital report card with GPS route tracking (for walks), potty/meal notes, caregiver comments, and at least 3–5 candid photos.'
+      },
+      {
+        q: 'Can your caregivers administer oral or injectable medications?',
+        a: 'Absolutely. All Happy Tails caregivers are trained in administering pills, liquid drops, topical treatments, inhalers, and subcutaneous insulin injections at no extra charge.'
+      },
+      {
+        q: 'Do you care for small pets like rabbits, guinea pigs, hamsters, and birds?',
+        a: 'Yes! We love small pets. During drop-in visits or sitting, we refresh water bottles, replenish hay and fresh veggies, spot-clean habitats, and provide supervised out-of-cage playtime.'
+      },
+      {
+        q: 'What is your cancellation or rescheduling policy?',
+        a: 'Life happens! Dog walks and drop-ins can be rescheduled or canceled free of charge up to 12 hours in advance. Overnight boarding and grooming require 48 hours notice for a full refund.'
+      },
+      {
+        q: 'Are your caregivers insured and background-checked?',
+        a: '100%. Every team member passes comprehensive national and county background checks, completes hands-on Pet First Aid & CPR certification, and is covered under our commercial liability and bonding policy.'
+      }
+    ];
+
+    const COVERED_AREAS = {
+      'maple grove': { zone: 'Core Zone', fee: '$0 travel fee', eta: 'Same-day availability' },
+      'oakwood': { zone: 'Core Zone', fee: '$0 travel fee', eta: 'Same-day availability' },
+      'riverview': { zone: 'Core Zone', fee: '$0 travel fee', eta: 'Same-day availability' },
+      'brookside': { zone: 'Core Zone', fee: '$0 travel fee', eta: 'Same-day availability' },
+      'downtown': { zone: 'Core Zone', fee: '$0 travel fee', eta: 'Same-day availability' },
+      'westside': { zone: 'Extended Zone', fee: '$4 mileage fee', eta: '24-hr advance notice' },
+      'north hills': { zone: 'Extended Zone', fee: '$4 mileage fee', eta: '24-hr advance notice' },
+      '55369': { zone: 'Core Zone (Maple Grove)', fee: '$0 travel fee', eta: 'Same-day availability' },
+      '55311': { zone: 'Core Zone (Oakwood)', fee: '$0 travel fee', eta: 'Same-day availability' },
+      '55441': { zone: 'Core Zone (Riverview)', fee: '$0 travel fee', eta: 'Same-day availability' },
+      '55442': { zone: 'Core Zone (Brookside)', fee: '$0 travel fee', eta: 'Same-day availability' },
+      '55401': { zone: 'Core Zone (Downtown)', fee: '$0 travel fee', eta: 'Same-day availability' },
+      '55426': { zone: 'Extended Zone (Westside)', fee: '$4 mileage fee', eta: '24-hr advance notice' }
+    };
+
+    // ==========================================
+    // 2. APPLICATION STATE
+    // ==========================================
+    const appState = {
+      currentPage: 'home',
+      openFaqIndex: 0,
+      // Estimator state
+      estimator: {
+        petType: 'dog', // dog | cat | small | multi
+        serviceId: 'walking',
+        durationId: '30m'
+      },
+      // Booking multi-step state
+      booking: {
+        step: 1,
+        serviceId: 'walking',
+        durationId: '30m',
+        date: getTomorrowISO(),
+        timeWindow: 'Midday (11:00 AM – 2:00 PM)',
+        frequency: 'one-time', // one-time | weekly
+        clientType: 'new', // new | returning
+        client: {
+          fullName: '',
+          email: '',
+          phone: '',
+          emergencyContact: '',
+          vetClinic: ''
+        },
+        pets: [
+          {
+            id: 1,
+            name: '',
+            species: 'Dog',
+            breed: '',
+            ageWeight: '',
+            temperament: 'Friendly & energetic',
+            careNotes: ''
+          }
+        ],
+        address: {
+          street: '',
+          neighborhood: 'Maple Grove',
+          zip: '55369',
+          entryMethod: 'Smart Lock / Keypad Code',
+          specialInstructions: ''
+        },
+        confirmedBooking: null
+      }
+    };
+
+    function getTomorrowISO() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return d.toISOString().split('T')[0];
+    }
+
+    // ==========================================
+    // 3. PRICING ENGINE
+    // ==========================================
+    function calculateServicePrice(serviceId, durationId, petCategory = 'dog', petCount = 1, frequency = 'one-time') {
+      const service = SERVICES_DATA.find(s => s.id === serviceId) || SERVICES_DATA[0];
+      const durObj = service.durations.find(d => d.id === durationId) || service.durations[0];
+      let subtotal = durObj.price;
+
+      // Pet type adjustment
+      if (petCategory === 'small') {
+        subtotal = Math.max(18, Math.round(subtotal * 0.9));
+      } else if (petCategory === 'multi' || petCount > 1) {
+        const extraPets = petCategory === 'multi' ? Math.max(1, petCount - 1) : (petCount - 1);
+        subtotal += extraPets * 8;
+      }
+
+      // Recurring weekly discount (10% off)
+      let discount = 0;
+      if (frequency === 'weekly') {
+        discount = Math.round(subtotal * 0.1);
+      }
+
+      return {
+        service,
+        duration: durObj,
+        baseAmount: durObj.price,
+        petAdjustment: subtotal - durObj.price,
+        discount,
+        total: subtotal - discount
+      };
+    }
+
+    // ==========================================
+    // 4. NAVIGATION & UI HELPERS
+    // ==========================================
+    function navigateTo(page) {
+      appState.currentPage = page;
+      updateActiveNav();
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateActiveNav() {
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isActive = btn.dataset.nav === appState.currentPage;
+        btn.className = isActive
+          ? 'nav-link px-4 py-2 rounded-full text-sm font-bold bg-tealbrand-50 text-tealbrand-700 transition-colors'
+          : 'nav-link px-4 py-2 rounded-full text-sm font-semibold text-charcoal-700 hover:text-tealbrand-600 hover:bg-cream-200 transition-colors';
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        const isActive = btn.dataset.navMobile === appState.currentPage;
+        btn.className = isActive
+          ? 'mobile-nav-link w-full text-left px-4 py-3 rounded-2xl font-bold text-base bg-tealbrand-50 text-tealbrand-700 transition-colors'
+          : 'mobile-nav-link w-full text-left px-4 py-3 rounded-2xl font-semibold text-base text-charcoal-800 hover:bg-cream-200 transition-colors';
+      });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const btn = document.getElementById('mobile-menu-btn');
+
+      const shouldShow = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      if (shouldShow) {
+        menu.classList.remove('hidden');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message, isWarning = false) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      const iconEl = document.getElementById('toast-icon');
+
+      msgEl.textContent = message;
+      iconEl.textContent = isWarning ? '!' : '✓';
+      iconEl.className = isWarning
+        ? 'w-7 h-7 rounded-full bg-coral-500 flex items-center justify-center shrink-0 text-white text-sm font-bold'
+        : 'w-7 h-7 rounded-full bg-tealbrand-500 flex items-center justify-center shrink-0 text-white text-sm font-bold';
+
+      banner.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        banner.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => banner.classList.add('hidden'), 300);
+      }, 3600);
+    }
+
+    function startBookingWithService(serviceId, durationId = null, petType = null) {
+      const service = SERVICES_DATA.find(s => s.id === serviceId) || SERVICES_DATA[0];
+      appState.booking.serviceId = service.id;
+      appState.booking.durationId = durationId || service.defaultDuration;
+      appState.booking.step = 1;
+      appState.booking.confirmedBooking = null;
+
+      if (petType) {
+        const speciesMap = { dog: 'Dog', cat: 'Cat', small: 'Small Pet', multi: 'Dog' };
+        appState.booking.pets[0].species = speciesMap[petType] || 'Dog';
+        if (petType === 'multi' && appState.booking.pets.length === 1) {
+          appState.booking.pets.push({
+            id: Date.now(),
+            name: '',
+            species: 'Dog',
+            breed: '',
+            ageWeight: '',
+            temperament: 'Friendly & energetic',
+            careNotes: ''
+          });
+        }
+      }
+
+      navigateTo('booking');
+      showToast(`Selected ${service.name} — customize your dates below!`);
+    }
+
+    // ==========================================
+    // 5. PAGE RENDERERS
+    // ==========================================
+    function renderCurrentPage() {
+      const container = document.getElementById('app-content');
+      switch (appState.currentPage) {
+        case 'services':
+          container.innerHTML = renderServicesPage();
+          break;
+        case 'about':
+          container.innerHTML = renderAboutPage();
+          break;
+        case 'booking':
+          container.innerHTML = renderBookingPage();
+          break;
+        case 'home':
+        default:
+          container.innerHTML = renderHomePage();
+          break;
+      }
+    }
+
+    // ------------------------------------------
+    // PAGE 1: HOME PAGE
+    // ------------------------------------------
+    function renderHomePage() {
+      return `
+        <div class="page-view">
+          <!-- HERO SECTION -->
+          <section class="relative overflow-hidden paw-bg pt-10 pb-16 sm:pt-14 sm:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+                  <div class="inline-flex items-center gap-2 bg-tealbrand-50 border border-tealbrand-100 text-tealbrand-700 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6">
+                    <span>🐾</span>
+                    <span>Serving Maple Grove, Oakwood, Riverview &amp; Nearby</span>
+                  </div>
+
+                  <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-[3.4rem] text-charcoal-800 leading-[1.12] tracking-tight mb-6">
+                    Loving, reliable care for your <span class="text-tealbrand-600 relative inline-block">furry family.<span class="absolute bottom-1 left-0 w-full h-3 bg-coral-400/25 -z-10 rounded-full"></span></span>
+                  </h1>
+
+                  <p class="text-lg sm:text-xl text-charcoal-700 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                    Dog walking, pet sitting, grooming, and overnight care—booked in minutes. Trusted by busy pet parents for dogs, cats, and small pets.
+                  </p>
+
+                  <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <button onclick="navigateTo('booking')" class="w-full sm:w-auto bg-coral-500 hover:bg-coral-600 active:scale-[0.99] text-white font-display font-extrabold text-base sm:text-lg px-8 py-4 rounded-full shadow-lg shadow-coral-500/25 transition-all flex items-center justify-center gap-2">
+                      <span>Book a Service</span>
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                      </svg>
+                    </button>
+
+                    <button onclick="navigateTo('services')" class="w-full sm:w-auto bg-white hover:bg-cream-200 text-charcoal-800 border-2 border-cream-300 font-display font-bold text-base sm:text-lg px-8 py-3.5 rounded-full transition-colors">
+                      Explore Services
+                    </button>
+                  </div>
+
+                  <!-- Quick Pet Species Pills -->
+                  <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs sm:text-sm font-semibold text-charcoal-700">
+                    <span class="text-charcoal-700/70">We care for:</span>
+                    <span class="bg-white px-3.5 py-1.5 rounded-full border border-cream-300 shadow-sm">🐕 Dogs &amp; Puppies</span>
+                    <span class="bg-white px-3.5 py-1.5 rounded-full border border-cream-300 shadow-sm">🐈 Cats &amp; Kittens</span>
+                    <span class="bg-white px-3.5 py-1.5 rounded-full border border-cream-300 shadow-sm">🐇 Rabbits, Guinea Pigs &amp; Birds</span>
+                  </div>
+                </div>
+
+                <!-- Right Hero Photography Card -->
+                <div class="lg:col-span-6 relative">
+                  <div class="relative rounded-[2rem] overflow-hidden shadow-warm-lg border-4 border-white bg-cream-200 aspect-[4/3]">
+                    <img
+                      src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=85"
+                      alt="Happy caregiver smiling with golden retriever and furry companions outdoors"
+                      onerror="this.src='https://placehold.co/800x600/2A9D8F/FFFBF5?text=Happy+Tails+Pet+Care'"
+                      class="w-full h-full object-cover"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900/35 via-transparent to-transparent"></div>
+                  </div>
+
+                  <!-- Floating Social Proof Pill -->
+                  <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-warm border border-cream-300 flex items-center gap-3.5 max-w-xs mx-auto sm:mx-0">
+                    <div class="w-12 h-12 rounded-2xl bg-coral-50 text-coral-500 flex items-center justify-center font-display font-black text-xl shrink-0">
+                      ★
+                    </div>
+                    <div>
+                      <div class="font-display font-extrabold text-charcoal-800 text-base leading-tight">
+                        4.98 ★ Local Rating
+                      </div>
+                      <p class="text-xs text-charcoal-700 mt-0.5">
+                        From 420+ happy pet parents in Maple Grove
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Floating GPS Update Card -->
+                  <div class="hidden sm:flex absolute -top-4 -right-3 bg-tealbrand-600 text-white px-4 py-3 rounded-2xl shadow-lg items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-coral-400 animate-ping"></span>
+                    <span class="text-xs font-bold">Live GPS &amp; Photo Report Cards</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TRUST BADGES BAR -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 relative z-10">
+            <div class="bg-white rounded-3xl shadow-warm border border-cream-300/90 p-6 sm:p-8">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  </div>
+                  <div>
+                    <h2 class="font-display font-bold text-charcoal-800 text-base">Insured &amp; Bonded</h2>
+                    <p class="text-xs text-charcoal-700 mt-0.5 leading-relaxed">Full commercial pet care liability coverage for every visit.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-coral-50 text-coral-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+                  </div>
+                  <div>
+                    <h2 class="font-display font-bold text-charcoal-800 text-base">Background-Checked</h2>
+                    <p class="text-xs text-charcoal-700 mt-0.5 leading-relaxed">Vetted, Pet First Aid &amp; CPR certified local caregivers.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                  </div>
+                  <div>
+                    <h2 class="font-display font-bold text-charcoal-800 text-base">5-Star Local Reviews</h2>
+                    <p class="text-xs text-charcoal-700 mt-0.5 leading-relaxed">Loved by hundreds of neighborhood families &amp; pets.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-coral-50 text-coral-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  </div>
+                  <div>
+                    <h2 class="font-display font-bold text-charcoal-800 text-base">Flexible Scheduling</h2>
+                    <p class="text-xs text-charcoal-700 mt-0.5 leading-relaxed">Easy online booking for same-day or recurring visits.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BRIEF SERVICE OVERVIEW -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-tealbrand-600">Tailored To Every Routine</span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal-800 mt-2">
+                Everything your pet needs under one caring roof
+              </h2>
+              <p class="text-charcoal-700 mt-3 text-base">
+                Whether you have a playful Labrador, a shy indoor tabby, or a pair of guinea pigs, we match your family with the right caregiver.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${SERVICES_DATA.map(service => `
+                <div class="bg-white rounded-3xl p-6 border border-cream-300 shadow-warm hover:shadow-warm-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="w-12 h-12 rounded-2xl ${service.badgeColor} flex items-center justify-center">
+                        ${service.iconSvg}
+                      </div>
+                      <span class="font-display font-extrabold text-sm text-tealbrand-700 bg-cream-200 px-3.5 py-1 rounded-full">
+                        ${service.priceLabel}
+                      </span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-charcoal-800 mb-2">${service.name}</h3>
+                    <p class="text-sm text-charcoal-700 leading-relaxed mb-4">${service.shortDesc}</p>
+                  </div>
+
+                  <div class="pt-4 border-t border-cream-200 flex items-center justify-between">
+                    <div class="flex flex-wrap gap-1.5">
+                      ${service.pets.map(p => `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cream-200 text-charcoal-700">${p}</span>`).join('')}
+                    </div>
+                    <button onclick="navigateTo('services')" class="text-sm font-bold text-tealbrand-600 hover:text-coral-500 transition-colors inline-flex items-center gap-1">
+                      <span>Details</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="text-center mt-10">
+              <button onclick="navigateTo('services')" class="inline-flex items-center gap-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-display font-bold px-7 py-3.5 rounded-full shadow-md transition-colors">
+                <span>View Full Pricing &amp; Price Estimator</span>
+                <span>→</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- CUSTOMER TESTIMONIALS -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+            <div class="bg-cream-200/80 rounded-[2.5rem] p-8 sm:p-12 border border-cream-300">
+              <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-widest text-coral-600">Neighborhood Love</span>
+                  <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal-800 mt-1">
+                    Trusted by local pet parents
+                  </h2>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-cream-300 text-sm font-bold text-charcoal-800 self-start md:self-auto">
+                  <span class="text-coral-500">★★★★★</span>
+                  <span>4.98 Average Rating</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${TESTIMONIALS_DATA.map(t => `
+                  <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-warm border border-cream-300/80 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-4">
+                        <span class="text-coral-500 text-base tracking-wider">★★★★★</span>
+                        <span class="text-xs font-bold text-tealbrand-700 bg-tealbrand-50 px-3 py-1 rounded-full">${t.service}</span>
+                      </div>
+                      <p class="text-charcoal-800 text-sm sm:text-base leading-relaxed italic mb-6">
+                        “${t.quote}”
+                      </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 pt-4 border-t border-cream-200">
+                      <img src="${t.avatar}" alt="${t.owner}" onerror="this.src='https://placehold.co/100x100/1E7E83/FFFBF5?text=PT'" class="w-11 h-11 rounded-full object-cover border-2 border-tealbrand-100" />
+                      <div>
+                        <div class="font-display font-bold text-sm text-charcoal-800">${t.owner} <span class="text-xs font-normal text-charcoal-700">• ${t.neighborhood}</span></div>
+                        <div class="text-xs font-semibold text-tealbrand-600">${t.petInfo}</div>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- FAQ ACCORDION SECTION -->
+          <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+            <div class="text-center mb-10">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-tealbrand-600">Got Questions?</span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal-800 mt-1">
+                Frequently Asked Questions
+              </h2>
+            </div>
+
+            <div class="space-y-3.5">
+              ${FAQS_DATA.map((faq, idx) => {
+                const isOpen = appState.openFaqIndex === idx;
+                return `
+                  <div class="bg-white rounded-2xl border ${isOpen ? 'border-tealbrand-500 shadow-warm' : 'border-cream-300'} overflow-hidden transition-all">
+                    <button onclick="toggleFaq(${idx})" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                      <span class="font-display font-bold text-base sm:text-lg text-charcoal-800">${faq.q}</span>
+                      <span class="w-8 h-8 rounded-full ${isOpen ? 'bg-tealbrand-500 text-white rotate-180' : 'bg-cream-200 text-charcoal-800'} flex items-center justify-center shrink-0 transition-transform">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                      </span>
+                    </button>
+                    <div class="${isOpen ? 'block' : 'hidden'} px-6 pb-5 text-sm sm:text-base text-charcoal-700 leading-relaxed border-t border-cream-200 pt-3.5">
+                      ${faq.a}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Bottom CTA Banner -->
+            <div class="mt-16 bg-gradient-to-r from-tealbrand-600 to-tealbrand-700 rounded-[2rem] p-8 sm:p-10 text-center text-white shadow-warm-lg">
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl mb-3">Ready for stress-free pet care?</h3>
+              <p class="text-tealbrand-50 max-w-xl mx-auto text-sm sm:text-base mb-6">
+                Book online in under 2 minutes and get a complimentary Meet &amp; Greet with your local caregiver.
+              </p>
+              <button onclick="navigateTo('booking')" class="bg-coral-500 hover:bg-coral-600 text-white font-display font-extrabold px-8 py-4 rounded-full shadow-lg transition-transform hover:scale-105">
+                Book Your First Visit Now
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function toggleFaq(index) {
+      appState.openFaqIndex = appState.openFaqIndex === index ? -1 : index;
+      renderCurrentPage();
+    }
+
+    // ------------------------------------------
+    // PAGE 2: SERVICES PAGE (Cards + Area Checker + Price Estimator)
+    // ------------------------------------------
+    function renderServicesPage() {
+      const est = appState.estimator;
+      const selectedService = SERVICES_DATA.find(s => s.id === est.serviceId) || SERVICES_DATA[0];
+      const pricing = calculateServicePrice(est.serviceId, est.durationId, est.petType, est.petType === 'multi' ? 2 : 1, 'one-time');
+
+      return `
+        <div class="page-view">
+          <!-- Page Header -->
+          <section class="bg-cream-200/70 border-b border-cream-300 py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+              <span class="inline-block bg-tealbrand-50 text-tealbrand-700 font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+                Transparent Rates • No Hidden Fees
+              </span>
+              <h1 class="font-display font-black text-3xl sm:text-5xl text-charcoal-800 tracking-tight">
+                Pet Care Services &amp; Instant Estimator
+              </h1>
+              <p class="text-charcoal-700 text-base sm:text-lg mt-4">
+                Every visit includes medication administration, fresh water refills, GPS check-ins, and personalized photo updates.
+              </p>
+            </div>
+          </section>
+
+          <!-- Interactive Tools Row: Price Estimator & Service-Area Checker -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- INTERACTIVE PRICE ESTIMATOR (7 cols) -->
+              <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-warm border border-cream-300">
+                <div class="flex items-center gap-3 mb-5">
+                  <div class="w-10 h-10 rounded-2xl bg-coral-50 text-coral-600 flex items-center justify-center font-bold text-lg">$</div>
+                  <div>
+                    <h2 class="font-display font-extrabold text-xl text-charcoal-800">Instant Price Estimator</h2>
+                    <p class="text-xs text-charcoal-700">Select your pet type, service, and visit length</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                  <!-- Pet Type -->
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">1. Pet Type</label>
+                    <select onchange="updateEstimator('petType', this.value)" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-3.5 py-3 text-sm font-semibold text-charcoal-800 focus:outline-none focus:border-tealbrand-500">
+                      <option value="dog" ${est.petType === 'dog' ? 'selected' : ''}>🐕 Dog</option>
+                      <option value="cat" ${est.petType === 'cat' ? 'selected' : ''}>🐈 Cat</option>
+                      <option value="small" ${est.petType === 'small' ? 'selected' : ''}>🐇 Small Pet (Bunny/Bird)</option>
+                      <option value="multi" ${est.petType === 'multi' ? 'selected' : ''}>🐾 Multiple Pets (2+)</option>
+                    </select>
+                  </div>
+
+                  <!-- Service -->
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">2. Service</label>
+                    <select onchange="updateEstimator('serviceId', this.value)" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-3.5 py-3 text-sm font-semibold text-charcoal-800 focus:outline-none focus:border-tealbrand-500">
+                      ${SERVICES_DATA.map(s => `<option value="${s.id}" ${est.serviceId === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+                    </select>
+                  </div>
+
+                  <!-- Duration -->
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">3. Duration / Tier</label>
+                    <select onchange="updateEstimator('durationId', this.value)" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-3.5 py-3 text-sm font-semibold text-charcoal-800 focus:outline-none focus:border-tealbrand-500">
+                      ${selectedService.durations.map(d => `<option value="${d.id}" ${est.durationId === d.id ? 'selected' : ''}>${d.label} ($${d.price})</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+
+                <div class="bg-tealbrand-50/80 border border-tealbrand-100 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-tealbrand-700 block">Estimated Visit Rate</span>
+                    <div class="flex items-baseline gap-2 mt-0.5">
+                      <span class="font-display font-black text-3xl text-charcoal-800">$${pricing.total}</span>
+                      <span class="text-xs font-semibold text-charcoal-700">for ${pricing.duration.label} • ${pricing.service.name}</span>
+                    </div>
+                    <p class="text-[11px] text-tealbrand-700 mt-1">
+                      ${est.petType === 'multi' ? 'Includes +$8 multi-pet care supplement.' : est.petType === 'small' ? 'Includes 10% small-pet habitat care rate.' : 'Save 10% when booked as a weekly recurring plan!'}
+                    </p>
+                  </div>
+
+                  <button onclick="startBookingWithService('${est.serviceId}', '${est.durationId}', '${est.petType}')" class="w-full sm:w-auto bg-coral-500 hover:bg-coral-600 text-white font-display font-bold text-sm px-6 py-3.5 rounded-full shadow-md transition-all whitespace-nowrap">
+                    Book This Estimate →
+                  </button>
+                </div>
+              </div>
+
+              <!-- INTERACTIVE SERVICE-AREA CHECKER (5 cols) -->
+              <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-warm border border-cream-300 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-2xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <div>
+                      <h2 class="font-display font-extrabold text-xl text-charcoal-800">Service-Area Checker</h2>
+                      <p class="text-xs text-charcoal-700">Check neighborhood or 5-digit ZIP coverage</p>
+                    </div>
+                  </div>
+
+                  <form onsubmit="checkServiceArea(event)" class="flex gap-2 mt-4">
+                    <input
+                      id="area-input"
+                      type="text"
+                      placeholder="e.g. Oakwood, Riverview, or 55369"
+                      class="flex-1 rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-medium text-charcoal-800 focus:outline-none focus:border-tealbrand-500"
+                    />
+                    <button type="submit" class="bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-display font-bold text-sm px-5 py-3 rounded-2xl transition-colors shrink-0">
+                      Check
+                    </button>
+                  </form>
+
+                  <!-- Quick Neighborhood Chips -->
+                  <div class="flex flex-wrap gap-1.5 mt-3">
+                    ${['Maple Grove', 'Oakwood', 'Riverview', 'Brookside', 'Downtown', 'Westside'].map(n => `
+                      <button type="button" onclick="quickCheckArea('${n}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-cream-200 hover:bg-tealbrand-50 hover:text-tealbrand-700 text-charcoal-700 transition-colors">
+                        ${n}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Dynamic Result Box -->
+                <div id="area-result" class="mt-4 p-3.5 rounded-2xl bg-cream-100 border border-cream-300 text-xs text-charcoal-700">
+                  Enter your neighborhood or ZIP code above to verify caregiver availability and travel rates.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- INDIVIDUAL SERVICE CARDS GRID -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${SERVICES_DATA.map(service => `
+                <article class="bg-white rounded-3xl overflow-hidden border border-cream-300 shadow-warm hover:shadow-warm-lg transition-all flex flex-col">
+                  <div class="relative h-48 bg-cream-200 overflow-hidden">
+                    <img
+                      src="${service.image}"
+                      alt="${service.name}"
+                      onerror="this.src='https://placehold.co/600x400/2A9D8F/FFFBF5?text=${encodeURIComponent(service.name)}'"
+                      class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                    />
+                    <div class="absolute top-3.5 right-3.5 bg-white/95 backdrop-blur-sm px-3.5 py-1.5 rounded-full font-display font-extrabold text-sm text-tealbrand-700 shadow-sm">
+                      ${service.priceLabel}
+                    </div>
+                  </div>
+
+                  <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="flex flex-wrap gap-1.5 mb-3">
+                        ${service.pets.map(pet => `
+                          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-tealbrand-50 text-tealbrand-700">
+                            ${pet}
+                          </span>
+                        `).join('')}
+                      </div>
+
+                      <h3 class="font-display font-extrabold text-2xl text-charcoal-800 mb-2">${service.name}</h3>
+                      <p class="text-sm text-charcoal-700 leading-relaxed mb-5">${service.fullDesc}</p>
+
+                      <!-- Duration Options -->
+                      <div class="bg-cream-100 rounded-2xl p-3.5 mb-6 border border-cream-200">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-charcoal-700 block mb-2">Available Options</span>
+                        <div class="space-y-1.5">
+                          ${service.durations.map(d => `
+                            <div class="flex items-center justify-between text-xs font-semibold">
+                              <span class="text-charcoal-800">${d.label}</span>
+                              <span class="text-tealbrand-700 font-bold">$${d.price}</span>
+                            </div>
+                          `).join('')}
+                        </div>
+                      </div>
+                    </div>
+
+                    <button onclick="startBookingWithService('${service.id}')" class="w-full bg-coral-500 hover:bg-coral-600 active:scale-[0.99] text-white font-display font-bold py-3.5 px-6 rounded-full shadow-md shadow-coral-500/20 transition-all flex items-center justify-center gap-2">
+                      <span>Book ${service.name}</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function updateEstimator(field, value) {
+      appState.estimator[field] = value;
+      if (field === 'serviceId') {
+        const svc = SERVICES_DATA.find(s => s.id === value);
+        if (svc) appState.estimator.durationId = svc.defaultDuration;
+      }
+      renderCurrentPage();
+    }
+
+    function quickCheckArea(name) {
+      const input = document.getElementById('area-input');
+      if (input) {
+        input.value = name;
+        checkServiceArea(new Event('submit'));
+      }
+    }
+
+    function checkServiceArea(e) {
+      e.preventDefault();
+      const input = document.getElementById('area-input');
+      const resultBox = document.getElementById('area-result');
+      const raw = (input.value || '').trim().toLowerCase();
+
+      if (!raw) {
+        resultBox.className = 'mt-4 p-3.5 rounded-2xl bg-coral-50 border border-coral-100 text-xs text-coral-600 font-semibold';
+        resultBox.textContent = 'Please type a neighborhood name or 5-digit ZIP code.';
+        return;
+      }
+
+      const match = COVERED_AREAS[raw];
+      if (match) {
+        resultBox.className = 'mt-4 p-4 rounded-2xl bg-tealbrand-50 border border-tealbrand-200 text-xs text-tealbrand-800';
+        resultBox.innerHTML = `
+          <div class="font-bold text-sm text-tealbrand-700 flex items-center gap-1.5 mb-1">
+            <span>✓ Great news! We cover ${input.value.trim()}</span>
+          </div>
+          <p>${match.zone} • <strong>${match.fee}</strong> • ${match.eta}.</p>
+        `;
+      } else if (/^\d{5}$/.test(raw)) {
+        resultBox.className = 'mt-4 p-4 rounded-2xl bg-cream-200 border border-cream-300 text-xs text-charcoal-800';
+        resultBox.innerHTML = `
+          <div class="font-bold text-sm text-charcoal-800 mb-1">Outer Metro ZIP (${raw})</div>
+          <p>We offer select Overnight Boarding &amp; Pet Taxi pickups in ZIP ${raw} with a $8 regional travel fee. <button onclick="navigateTo('booking')" class="underline font-bold text-tealbrand-600">Request availability →</button></p>
+        `;
+      } else {
+        resultBox.className = 'mt-4 p-4 rounded-2xl bg-cream-200 border border-cream-300 text-xs text-charcoal-800';
+        resultBox.innerHTML = `
+          <div class="font-bold text-sm text-charcoal-800 mb-1">Not seeing “${input.value.trim()}”?</div>
+          <p>Try entering your 5-digit ZIP code or select Maple Grove, Oakwood, Riverview, Brookside, Downtown, or Westside.</p>
+        `;
+      }
+    }
+
+    // ------------------------------------------
+    // PAGE 3: ABOUT PAGE (Story, Mission, Caregivers, Safety, Photos)
+    // ------------------------------------------
+    function renderAboutPage() {
+      return `
+        <div class="page-view">
+          <!-- Story & Mission Hero -->
+          <section class="bg-cream-200/70 border-b border-cream-300 py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6">
+                  <span class="inline-block bg-tealbrand-50 text-tealbrand-700 font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+                    Our Story &amp; Mission
+                  </span>
+                  <h1 class="font-display font-black text-3xl sm:text-5xl text-charcoal-800 leading-tight mb-5">
+                    Built by animal lovers who treat your pets like family.
+                  </h1>
+                  <p class="text-charcoal-700 text-base sm:text-lg leading-relaxed mb-4">
+                    Happy Tails Pet Care began in 2019 in Maple Grove with a simple belief: pets are happiest when their daily routines, favorite walking paths, and cozy home comforts stay intact.
+                  </p>
+                  <p class="text-charcoal-700 text-base leading-relaxed mb-6">
+                    Whether you work long hospital shifts, travel for business, or simply want your energetic pup to enjoy a midday adventure, our close-knit team of background-checked caregivers delivers dependable, fear-free care for dogs, cats, and small pets alike.
+                  </p>
+
+                  <div class="grid grid-cols-3 gap-4 pt-4 border-t border-cream-300">
+                    <div>
+                      <span class="font-display font-black text-2xl sm:text-3xl text-tealbrand-600 block">18,500+</span>
+                      <span class="text-xs font-semibold text-charcoal-700">Happy Walks &amp; Visits</span>
+                    </div>
+                    <div>
+                      <span class="font-display font-black text-2xl sm:text-3xl text-coral-500 block">100%</span>
+                      <span class="text-xs font-semibold text-charcoal-700">Pet CPR Certified</span>
+                    </div>
+                    <div>
+                      <span class="font-display font-black text-2xl sm:text-3xl text-tealbrand-600 block">4.98 ★</span>
+                      <span class="text-xs font-semibold text-charcoal-700">Client Satisfaction</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                  <div class="rounded-[2rem] overflow-hidden shadow-warm-lg border-4 border-white aspect-[4/3]">
+                    <img
+                      src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1100&q=85"
+                      alt="Caregiver playing happily with golden dog in sunny park"
+                      onerror="this.src='https://placehold.co/800x600/1E7E83/FFFBF5?text=Our+Caring+Team'"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Caregiver Profiles -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-coral-600">Meet Your Care Team</span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal-800 mt-1">
+                Dedicated, certified local caregivers
+              </h2>
+              <p class="text-charcoal-700 mt-3 text-base">
+                We never outsource to anonymous gig apps. You’ll know the exact caregiver visiting your home by name.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              ${CAREGIVERS_DATA.map(cg => `
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-cream-300 shadow-warm flex flex-col sm:flex-row gap-6 items-start">
+                  <img
+                    src="${cg.photo}"
+                    alt="${cg.name}"
+                    onerror="this.src='https://placehold.co/300x300/2A9D8F/FFFBF5?text=${encodeURIComponent(cg.name)}'"
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0 border-2 border-tealbrand-100"
+                  />
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                      <h3 class="font-display font-extrabold text-xl text-charcoal-800">${cg.name}</h3>
+                      <span class="text-xs font-bold bg-cream-200 text-charcoal-700 px-2.5 py-0.5 rounded-full">${cg.experience}</span>
+                    </div>
+                    <p class="text-sm font-bold text-tealbrand-600 mb-2">${cg.role} • ${cg.specialty}</p>
+                    <p class="text-sm text-charcoal-700 leading-relaxed mb-3.5">${cg.bio}</p>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${cg.certs.map(c => `<span class="text-[11px] font-bold bg-tealbrand-50 text-tealbrand-700 px-3 py-1 rounded-full">✓ ${c}</span>`).join('')}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Safety Standards & Protocols -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="bg-tealbrand-700 text-white rounded-[2.5rem] p-8 sm:p-12 shadow-warm-lg">
+              <div class="max-w-2xl mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-tealbrand-100">Safety First, Always</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">
+                  Our 4-Pillar Pet &amp; Home Safety Standard
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
+                  <div class="w-10 h-10 rounded-xl bg-coral-500 text-white font-display font-black flex items-center justify-center mb-4">01</div>
+                  <h3 class="font-display font-bold text-lg mb-2">Vetted &amp; Insured</h3>
+                  <p class="text-sm text-tealbrand-50/90 leading-relaxed">
+                    Multi-state criminal background checks, reference verification, and $2M commercial pet care liability bonding.
+                  </p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
+                  <div class="w-10 h-10 rounded-xl bg-coral-500 text-white font-display font-black flex items-center justify-center mb-4">02</div>
+                  <h3 class="font-display font-bold text-lg mb-2">Pet First Aid &amp; CPR</h3>
+                  <p class="text-sm text-tealbrand-50/90 leading-relaxed">
+                    Every caregiver maintains active Pet Tech CPR &amp; First Aid certification and carries an emergency kit on walks.
+                  </p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
+                  <div class="w-10 h-10 rounded-xl bg-coral-500 text-white font-display font-black flex items-center justify-center mb-4">03</div>
+                  <h3 class="font-display font-bold text-lg mb-2">Double-Leash Security</h3>
+                  <p class="text-sm text-tealbrand-50/90 leading-relaxed">
+                    Backup safety clips, secure gate-latch checks, and zero off-leash dog parks ensure total control outdoors.
+                  </p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
+                  <div class="w-10 h-10 rounded-xl bg-coral-500 text-white font-display font-black flex items-center justify-center mb-4">04</div>
+                  <h3 class="font-display font-bold text-lg mb-2">GPS &amp; Photo Proof</h3>
+                  <p class="text-sm text-tealbrand-50/90 leading-relaxed">
+                    Time-stamped arrival/departure logs, live walk routes, and encrypted home entry code handling.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Care in Action Photo Gallery -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-tealbrand-600">Smiles &amp; Wagging Tails</span>
+                <h2 class="font-display font-extrabold text-3xl text-charcoal-800 mt-1">Daily moments from our visits</h2>
+              </div>
+              <button onclick="navigateTo('booking')" class="bg-coral-500 hover:bg-coral-600 text-white font-display font-bold text-sm px-6 py-3 rounded-full self-start sm:self-auto transition-colors">
+                Book Your Pet’s Visit →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="rounded-3xl overflow-hidden aspect-square bg-cream-200 border border-cream-300">
+                <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=600&q=80" alt="Happy puppy smiling on walk" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="rounded-3xl overflow-hidden aspect-square bg-cream-200 border border-cream-300">
+                <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=600&q=80" alt="Cozy tabby cat during drop-in visit" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="rounded-3xl overflow-hidden aspect-square bg-cream-200 border border-cream-300">
+                <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=600&q=80" alt="Fluffy rabbit enjoying gentle small pet care" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="rounded-3xl overflow-hidden aspect-square bg-cream-200 border border-cream-300">
+                <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80" alt="Freshly groomed happy dog" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------
+    // PAGE 4: MULTI-STEP BOOKING PAGE
+    // ------------------------------------------
+    function renderBookingPage() {
+      const b = appState.booking;
+      const pricing = calculateServicePrice(
+        b.serviceId,
+        b.durationId,
+        b.pets.length > 1 ? 'multi' : (b.pets[0]?.species.toLowerCase().includes('small') ? 'small' : 'dog'),
+        b.pets.length,
+        b.frequency
+      );
+
+      // Confirmation Screen View
+      if (b.confirmedBooking) {
+        const conf = b.confirmedBooking;
+        return `
+          <div class="page-view max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 shadow-warm-lg border border-cream-300 text-center">
+              <div class="w-20 h-20 rounded-full bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center mx-auto mb-6 text-4xl shadow-inner">
+                ✓
+              </div>
+              <span class="inline-block bg-coral-50 text-coral-600 font-extrabold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+                Booking Reference #${conf.refCode}
+              </span>
+              <h1 class="font-display font-black text-3xl sm:text-4xl text-charcoal-800 mb-3">
+                You’re all booked, ${conf.clientName}!
+              </h1>
+              <p class="text-charcoal-700 text-base max-w-xl mx-auto mb-8">
+                We’ve saved your ${conf.clientType === 'new' ? 'new client & pet profile' : 'booking details'} and sent a confirmation email to <strong>${conf.email}</strong>. Your assigned caregiver will reach out shortly!
+              </p>
+
+              <!-- Summary Card -->
+              <div class="bg-cream-100 rounded-3xl p-6 text-left border border-cream-300 mb-8 space-y-3 text-sm">
+                <div class="flex justify-between pb-3 border-b border-cream-300">
+                  <span class="text-charcoal-700">Service &amp; Option</span>
+                  <span class="font-bold text-charcoal-800">${conf.serviceName} (${conf.durationLabel})</span>
+                </div>
+                <div class="flex justify-between pb-3 border-b border-cream-300">
+                  <span class="text-charcoal-700">Date &amp; Arrival Window</span>
+                  <span class="font-bold text-charcoal-800">${conf.date} • ${conf.timeWindow}</span>
+                </div>
+                <div class="flex justify-between pb-3 border-b border-cream-300">
+                  <span class="text-charcoal-700">Pet Profile(s) Saved</span>
+                  <span class="font-bold text-tealbrand-700">${conf.petSummary}</span>
+                </div>
+                <div class="flex justify-between pb-3 border-b border-cream-300">
+                  <span class="text-charcoal-700">Service Location</span>
+                  <span class="font-bold text-charcoal-800">${conf.address}</span>
+                </div>
+                <div class="flex justify-between pt-1 text-base">
+                  <span class="font-display font-extrabold text-charcoal-800">Estimated Total</span>
+                  <span class="font-display font-black text-xl text-tealbrand-600">$${conf.total}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="resetBookingForm()" class="w-full sm:w-auto bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-display font-bold px-7 py-3.5 rounded-full transition-colors">
+                  Book Another Service
+                </button>
+                <button onclick="navigateTo('home')" class="w-full sm:w-auto bg-cream-200 hover:bg-cream-300 text-charcoal-800 font-display font-bold px-7 py-3.5 rounded-full transition-colors">
+                  Return to Home
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const stepsMeta = [
+        { num: 1, title: 'Service & Time' },
+        { num: 2, title: 'Client & Pets' },
+        { num: 3, title: 'Address & Notes' },
+        { num: 4, title: 'Review & Confirm' }
+      ];
+
+      return `
+        <div class="page-view">
+          <!-- Header -->
+          <section class="bg-cream-200/70 border-b border-cream-300 py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-tealbrand-600">Fast &amp; Flexible Online Booking</span>
+                <h1 class="font-display font-black text-3xl sm:text-4xl text-charcoal-800 mt-1">
+                  Schedule Care for Your Pet
+                </h1>
+                <p class="text-sm sm:text-base text-charcoal-700 mt-2">
+                  No payment required until after your visit is completed. Free Meet &amp; Greet included for new clients!
+                </p>
+              </div>
+
+              <!-- Visual Progress Indicator -->
+              <div class="mt-8 grid grid-cols-4 gap-2 sm:gap-4 max-w-3xl">
+                ${stepsMeta.map(s => {
+                  const isActive = b.step === s.num;
+                  const isDone = b.step > s.num;
+                  return `
+                    <button type="button" onclick="goToBookingStep(${s.num})" class="text-left group focus:outline-none">
+                      <div class="h-2 rounded-full mb-2 transition-colors ${isDone ? 'bg-tealbrand-500' : isActive ? 'bg-coral-500' : 'bg-cream-300'}"></div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${isDone ? 'bg-tealbrand-500 text-white' : isActive ? 'bg-coral-500 text-white' : 'bg-cream-300 text-charcoal-700'}">
+                          ${isDone ? '✓' : s.num}
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold truncate ${isActive ? 'text-charcoal-800' : 'text-charcoal-700'}">${s.title}</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Form + Sticky Summary Grid -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- LEFT: STEP FORM CONTENT (8 cols) -->
+              <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-9 shadow-warm border border-cream-300">
+                ${renderBookingStepContent(b, pricing)}
+              </div>
+
+              <!-- RIGHT: LIVE ESTIMATE SIDEBAR (4 cols) -->
+              <aside class="lg:col-span-4 lg:sticky lg:top-28 bg-white rounded-3xl p-6 shadow-warm border border-cream-300">
+                <div class="flex items-center justify-between pb-4 border-b border-cream-200">
+                  <h2 class="font-display font-extrabold text-lg text-charcoal-800">Estimated Summary</h2>
+                  <span class="text-xs font-bold bg-tealbrand-50 text-tealbrand-700 px-3 py-1 rounded-full">Step ${b.step} of 4</span>
+                </div>
+
+                <div class="py-4 space-y-3 text-sm border-b border-cream-200">
+                  <div class="flex justify-between">
+                    <span class="text-charcoal-700">Service</span>
+                    <span class="font-bold text-charcoal-800">${pricing.service.name}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-charcoal-700">Option</span>
+                    <span class="font-semibold text-charcoal-800">${pricing.duration.label}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-charcoal-700">Date</span>
+                    <span class="font-semibold text-charcoal-800">${b.date || 'Not selected'}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-charcoal-700">Pets (${b.pets.length})</span>
+                    <span class="font-semibold text-charcoal-800 truncate max-w-[160px]">
+                      ${b.pets.map(p => p.name.trim() || p.species).join(', ')}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Itemized Breakdown -->
+                <div class="py-4 space-y-2 text-xs">
+                  <div class="flex justify-between text-charcoal-700">
+                    <span>Base Rate (${pricing.duration.label})</span>
+                    <span>$${pricing.baseAmount}</span>
+                  </div>
+                  ${pricing.petAdjustment !== 0 ? `
+                    <div class="flex justify-between text-charcoal-700">
+                      <span>${pricing.petAdjustment > 0 ? 'Additional Pet(s)' : 'Small Pet Habitat Rate'}</span>
+                      <span>${pricing.petAdjustment > 0 ? '+$' + pricing.petAdjustment : '-$' + Math.abs(pricing.petAdjustment)}</span>
+                    </div>
+                  ` : ''}
+                  ${pricing.discount > 0 ? `
+                    <div class="flex justify-between text-tealbrand-600 font-bold">
+                      <span>Weekly Recurring Savings (10%)</span>
+                      <span>-$${pricing.discount}</span>
+                    </div>
+                  ` : ''}
+                  ${b.clientType === 'new' ? `
+                    <div class="flex justify-between text-tealbrand-600 font-bold">
+                      <span>New Client Meet &amp; Greet</span>
+                      <span>FREE ($0)</span>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="pt-4 border-t border-cream-300 flex items-baseline justify-between">
+                  <span class="font-display font-extrabold text-base text-charcoal-800">Estimated Total</span>
+                  <div class="text-right">
+                    <span class="font-display font-black text-3xl text-tealbrand-600">$${pricing.total}</span>
+                    <span class="block text-[11px] text-charcoal-700">Pay after visit completion</span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderBookingStepContent(b, pricing) {
+      // STEP 1: Service & Schedule
+      if (b.step === 1) {
+        const currentSvc = SERVICES_DATA.find(s => s.id === b.serviceId) || SERVICES_DATA[0];
+        return `
+          <div>
+            <h2 class="font-display font-extrabold text-2xl text-charcoal-800 mb-1">1. Choose Service &amp; Schedule</h2>
+            <p class="text-sm text-charcoal-700 mb-6">Pick the care service, visit length, and preferred arrival window.</p>
+
+            <!-- Service Grid Selector -->
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-charcoal-700 mb-2.5">Select Care Service</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              ${SERVICES_DATA.map(s => {
+                const selected = b.serviceId === s.id;
+                return `
+                  <button type="button" onclick="selectBookingService('${s.id}')" class="p-4 rounded-2xl border-2 text-left transition-all flex items-center justify-between ${selected ? 'border-tealbrand-500 bg-tealbrand-50/60' : 'border-cream-300 hover:border-tealbrand-300 bg-cream-50'}">
+                    <div>
+                      <div class="font-display font-extrabold text-base text-charcoal-800">${s.name}</div>
+                      <div class="text-xs text-charcoal-700 mt-0.5">${s.priceLabel}</div>
+                    </div>
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${selected ? 'bg-tealbrand-500 text-white' : 'bg-cream-200 text-transparent'}">✓</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Duration Pills -->
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-charcoal-700 mb-2.5">Duration / Package</label>
+            <div class="flex flex-wrap gap-2.5 mb-6">
+              ${currentSvc.durations.map(d => {
+                const selected = b.durationId === d.id;
+                return `
+                  <button type="button" onclick="updateBookingField('durationId', '${d.id}')" class="px-5 py-3 rounded-2xl border-2 text-sm font-bold transition-all ${selected ? 'border-coral-500 bg-coral-50 text-coral-600' : 'border-cream-300 bg-cream-50 text-charcoal-800 hover:border-cream-400'}">
+                    ${d.label} — $${d.price}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Date & Time Window -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-charcoal-700 mb-1.5">Preferred Start Date</label>
+                <input
+                  type="date"
+                  value="${b.date}"
+                  min="${getTomorrowISO()}"
+                  onchange="updateBookingField('date', this.value)"
+                  class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-semibold text-charcoal-800 focus:outline-none focus:border-tealbrand-500"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-charcoal-700 mb-1.5">Arrival Time Window</label>
+                <select onchange="updateBookingField('timeWindow', this.value)" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-semibold text-charcoal-800 focus:outline-none focus:border-tealbrand-500">
+                  ${[
+                    'Morning (7:30 AM – 10:30 AM)',
+                    'Midday (11:00 AM – 2:00 PM)',
+                    'Afternoon (2:30 PM – 5:30 PM)',
+                    'Evening (6:00 PM – 8:30 PM)'
+                  ].map(tw => `<option value="${tw}" ${b.timeWindow === tw ? 'selected' : ''}>${tw}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <!-- Frequency Toggle -->
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-charcoal-700 mb-2">Booking Frequency</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+              <button type="button" onclick="updateBookingField('frequency', 'one-time')" class="p-3.5 rounded-2xl border-2 text-left ${b.frequency === 'one-time' ? 'border-tealbrand-500 bg-tealbrand-50/50' : 'border-cream-300 bg-cream-50'}">
+                <div class="font-bold text-sm text-charcoal-800">One-Time Visit / Stay</div>
+                <div class="text-xs text-charcoal-700">Standard flexible rate</div>
+              </button>
+              <button type="button" onclick="updateBookingField('frequency', 'weekly')" class="p-3.5 rounded-2xl border-2 text-left ${b.frequency === 'weekly' ? 'border-tealbrand-500 bg-tealbrand-50/50' : 'border-cream-300 bg-cream-50'}">
+                <div class="font-bold text-sm text-charcoal-800 flex items-center justify-between">
+                  <span>Weekly Recurring</span>
+                  <span class="text-[11px] bg-coral-500 text-white px-2 py-0.5 rounded-full">Save 10%</span>
+                </div>
+                <div class="text-xs text-charcoal-700">Consistent weekly caregiver slot</div>
+              </button>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="button" onclick="nextBookingStep()" class="bg-coral-500 hover:bg-coral-600 text-white font-display font-bold px-8 py-3.5 rounded-full shadow-md transition-all">
+                Continue to Client &amp; Pet Profiles →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // STEP 2: Client Registration & Pet Profiles
+      if (b.step === 2) {
+        return `
+          <div>
+            <h2 class="font-display font-extrabold text-2xl text-charcoal-800 mb-1">2. Client &amp; Pet Profile</h2>
+            <p class="text-sm text-charcoal-700 mb-6">Create a new family profile or check in as a returning pet parent.</p>
+
+            <!-- New vs Returning Client Toggle -->
+            <div class="inline-flex p-1.5 rounded-2xl bg-cream-200 border border-cream-300 mb-6">
+              <button type="button" onclick="updateBookingField('clientType', 'new')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${b.clientType === 'new' ? 'bg-white text-tealbrand-700 shadow-sm' : 'text-charcoal-700'}">
+                ✨ New Client Registration
+              </button>
+              <button type="button" onclick="updateBookingField('clientType', 'returning')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${b.clientType === 'returning' ? 'bg-white text-tealbrand-700 shadow-sm' : 'text-charcoal-700'}">
+                Returning Client
+              </button>
+            </div>
+
+            <!-- Contact Info Fields -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div>
+                <label class="block text-xs font-bold text-charcoal-700 mb-1">Your Full Name *</label>
+                <input type="text" value="${escapeHtml(b.client.fullName)}" oninput="updateClientField('fullName', this.value)" placeholder="e.g. Jordan Taylor" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-medium focus:outline-none focus:border-tealbrand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-charcoal-700 mb-1">Mobile Phone (for GPS &amp; Photo Updates) *</label>
+                <input type="tel" value="${escapeHtml(b.client.phone)}" oninput="updateClientField('phone', this.value)" placeholder="(555) 890-1234" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-medium focus:outline-none focus:border-tealbrand-500" />
+              </div>
+              <div class="${b.clientType === 'new' ? '' : 'sm:col-span-2'}">
+                <label class="block text-xs font-bold text-charcoal-700 mb-1">Email Address *</label>
+                <input type="email" value="${escapeHtml(b.client.email)}" oninput="updateClientField('email', this.value)" placeholder="jordan@example.com" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-medium focus:outline-none focus:border-tealbrand-500" />
+              </div>
+              ${b.clientType === 'new' ? `
+                <div>
+                  <label class="block text-xs font-bold text-charcoal-700 mb-1">Emergency Contact &amp; Phone</label>
+                  <input type="text" value="${escapeHtml(b.client.emergencyContact)}" oninput="updateClientField('emergencyContact', this.value)" placeholder="Sam Taylor • (555) 334-9988" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-medium focus:outline-none focus:border-tealbrand-500" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-charcoal-700 mb-1">Preferred Local Veterinarian (Optional)</label>
+                  <input type="text" value="${escapeHtml(b.client.vetClinic)}" oninput="updateClientField('vetClinic', this.value)" placeholder="e.g. Maple Grove Animal Hospital" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-medium focus:outline-none focus:border-tealbrand-500" />
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- PET PROFILE BUILDER -->
+            <div class="border-t border-cream-300 pt-6 mb-8">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-display font-extrabold text-lg text-charcoal-800">Pet Profiles</h3>
+                  <p class="text-xs text-charcoal-700">Add details for each dog, cat, or small pet joining this visit.</p>
+                </div>
+                <button type="button" onclick="addPetProfile()" class="text-xs font-bold bg-tealbrand-50 hover:bg-tealbrand-100 text-tealbrand-700 px-3.5 py-2 rounded-full transition-colors">
+                  + Add Another Pet
+                </button>
+              </div>
+
+              <div class="space-y-4">
+                ${b.pets.map((pet, idx) => `
+                  <div class="bg-cream-100 rounded-2xl p-4 sm:p-5 border border-cream-300">
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="font-display font-bold text-sm text-tealbrand-700">Pet #${idx + 1}</span>
+                      ${b.pets.length > 1 ? `
+                        <button type="button" onclick="removePetProfile(${idx})" class="text-xs font-bold text-coral-600 hover:underline">Remove</button>
+                      ` : ''}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+                      <div>
+                        <label class="block text-[11px] font-bold text-charcoal-700 mb-1">Pet Name *</label>
+                        <input type="text" value="${escapeHtml(pet.name)}" oninput="updatePetField(${idx}, 'name', this.value)" placeholder="e.g. Barnaby" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2.5 text-sm font-medium focus:outline-none focus:border-tealbrand-500" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-bold text-charcoal-700 mb-1">Species</label>
+                        <select onchange="updatePetField(${idx}, 'species', this.value)" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2.5 text-sm font-medium focus:outline-none focus:border-tealbrand-500">
+                          <option value="Dog" ${pet.species === 'Dog' ? 'selected' : ''}>🐕 Dog</option>
+                          <option value="Cat" ${pet.species === 'Cat' ? 'selected' : ''}>🐈 Cat</option>
+                          <option value="Small Pet (Rabbit/Guinea Pig/Bird)" ${pet.species.startsWith('Small Pet') ? 'selected' : ''}>🐇 Small Pet (Rabbit/Guinea Pig/Bird)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-bold text-charcoal-700 mb-1">Breed &amp; Age/Weight</label>
+                        <input type="text" value="${escapeHtml(pet.breed)}" oninput="updatePetField(${idx}, 'breed', this.value)" placeholder="e.g. Golden Mix, 4 yrs, 55 lbs" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2.5 text-sm font-medium focus:outline-none focus:border-tealbrand-500" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-[11px] font-bold text-charcoal-700 mb-1">Temperament, Feeding &amp; Medication Notes</label>
+                      <input type="text" value="${escapeHtml(pet.careNotes)}" oninput="updatePetField(${idx}, 'careNotes', this.value)" placeholder="e.g. Loves belly rubs, 1 cup kibble at 5pm, shy around loud trucks" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2.5 text-sm font-medium focus:outline-none focus:border-tealbrand-500" />
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <button type="button" onclick="goToBookingStep(1)" class="px-6 py-3 rounded-full bg-cream-200 hover:bg-cream-300 font-display font-bold text-sm text-charcoal-800 transition-colors">
+                ← Back
+              </button>
+              <button type="button" onclick="nextBookingStep()" class="bg-coral-500 hover:bg-coral-600 text-white font-display font-bold px-8 py-3.5 rounded-full shadow-md transition-all">
+                Continue to Address &amp; Access →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // STEP 3: Address & Special Instructions
+      if (b.step === 3) {
+        return `
+          <div>
+            <h2 class="font-display font-extrabold text-2xl text-charcoal-800 mb-1">3. Address &amp; Care Instructions</h2>
+            <p class="text-sm text-charcoal-700 mb-6">Let us know where to meet your furry family and how to enter safely.</p>
+
+            <div class="space-y-4 mb-8">
+              <div>
+                <label class="block text-xs font-bold text-charcoal-700 mb-1">Street Address &amp; Apt/Suite *</label>
+                <input type="text" value="${escapeHtml(b.address.street)}" oninput="updateAddressField('street', this.value)" placeholder="e.g. 742 Evergreen Terrace, Apt 2B" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-medium focus:outline-none focus:border-tealbrand-500" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-charcoal-700 mb-1">Neighborhood</label>
+                  <select onchange="updateAddressField('neighborhood', this.value)" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-semibold text-charcoal-800 focus:outline-none focus:border-tealbrand-500">
+                    ${['Maple Grove', 'Oakwood', 'Riverview', 'Brookside', 'Downtown', 'Westside', 'North Hills'].map(n => `
+                      <option value="${n}" ${b.address.neighborhood === n ? 'selected' : ''}>${n}</option>
+                    `).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-charcoal-700 mb-1">ZIP Code *</label>
+                  <input type="text" value="${escapeHtml(b.address.zip)}" oninput="updateAddressField('zip', this.value)" placeholder="55369" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-medium focus:outline-none focus:border-tealbrand-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-charcoal-700 mb-1">Home Entry Method</label>
+                <select onchange="updateAddressField('entryMethod', this.value)" class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-semibold text-charcoal-800 focus:outline-none focus:border-tealbrand-500">
+                  ${[
+                    'Smart Lock / Keypad Code',
+                    'Lockbox on Porch / Gate',
+                    'Concierge / Doorman Building',
+                    'I Will Be Home / Hand-Off at Door',
+                    'Dropping Off at Caregiver Boarding Home'
+                  ].map(m => `<option value="${m}" ${b.address.entryMethod === m ? 'selected' : ''}>${m}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-charcoal-700 mb-1">Special Instructions, Leash/Litter Location &amp; Routine Notes</label>
+                <textarea rows="4" oninput="updateAddressField('specialInstructions', this.value)" placeholder="Tell us where leashes, treats, litter scoops, or carriers are kept, plus any door quirks or favorite games..." class="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3 text-sm font-medium focus:outline-none focus:border-tealbrand-500">${escapeHtml(b.address.specialInstructions)}</textarea>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <button type="button" onclick="goToBookingStep(2)" class="px-6 py-3 rounded-full bg-cream-200 hover:bg-cream-300 font-display font-bold text-sm text-charcoal-800 transition-colors">
+                ← Back
+              </button>
+              <button type="button" onclick="nextBookingStep()" class="bg-coral-500 hover:bg-coral-600 text-white font-display font-bold px-8 py-3.5 rounded-full shadow-md transition-all">
+                Review Booking Summary →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // STEP 4: Final Review & Confirm
+      return `
+        <div>
+          <h2 class="font-display font-extrabold text-2xl text-charcoal-800 mb-1">4. Review &amp; Confirm Booking</h2>
+          <p class="text-sm text-charcoal-700 mb-6">Please double-check your visit details and estimated total before confirming.</p>
+
+          <div class="space-y-4 mb-8">
+            <div class="bg-cream-100 rounded-2xl p-5 border border-cream-300">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-tealbrand-700">Service &amp; Schedule</span>
+                <button type="button" onclick="goToBookingStep(1)" class="text-xs font-bold text-coral-600 hover:underline">Edit</button>
+              </div>
+              <p class="font-display font-bold text-base text-charcoal-800">${pricing.service.name} — ${pricing.duration.label}</p>
+              <p class="text-sm text-charcoal-700 mt-0.5">${b.date} • ${b.timeWindow} (${b.frequency === 'weekly' ? 'Weekly Recurring - 10% Off' : 'One-Time Booking'})</p>
+            </div>
+
+            <div class="bg-cream-100 rounded-2xl p-5 border border-cream-300">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-tealbrand-700">Client &amp; Pet Profile(s)</span>
+                <button type="button" onclick="goToBookingStep(2)" class="text-xs font-bold text-coral-600 hover:underline">Edit</button>
+              </div>
+              <p class="font-bold text-sm text-charcoal-800">${escapeHtml(b.client.fullName)} • ${escapeHtml(b.client.phone)} • ${escapeHtml(b.client.email)}</p>
+              <div class="mt-2 space-y-1">
+                ${b.pets.map(p => `
+                  <p class="text-xs text-charcoal-700">
+                    <strong>${escapeHtml(p.name || 'Unnamed Pet')}</strong> (${p.species}${p.breed ? ' • ' + escapeHtml(p.breed) : ''})
+                    ${p.careNotes ? `— <em>${escapeHtml(p.careNotes)}</em>` : ''}
+                  </p>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-cream-100 rounded-2xl p-5 border border-cream-300">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-tealbrand-700">Location &amp; Entry</span>
+                <button type="button" onclick="goToBookingStep(3)" class="text-xs font-bold text-coral-600 hover:underline">Edit</button>
+              </div>
+              <p class="font-bold text-sm text-charcoal-800">${escapeHtml(b.address.street)}, ${b.address.neighborhood} ${escapeHtml(b.address.zip)}</p>
+              <p class="text-xs text-charcoal-700 mt-0.5">Access: ${b.address.entryMethod}</p>
+              ${b.address.specialInstructions ? `<p class="text-xs text-charcoal-700 mt-1 italic">“${escapeHtml(b.address.specialInstructions)}”</p>` : ''}
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <button type="button" onclick="goToBookingStep(3)" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-cream-200 hover:bg-cream-300 font-display font-bold text-sm text-charcoal-800 transition-colors">
+              ← Back
+            </button>
+            <button type="button" onclick="confirmBookingSubmission()" class="w-full sm:w-auto bg-tealbrand-600 hover:bg-tealbrand-700 active:scale-[0.99] text-white font-display font-extrabold text-base px-9 py-4 rounded-full shadow-lg shadow-tealbrand-600/25 transition-all">
+              Confirm Booking ($${pricing.total} Est.) ✓
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Booking State Mutators & Validation
+    function selectBookingService(serviceId) {
+      const svc = SERVICES_DATA.find(s => s.id === serviceId);
+      appState.booking.serviceId = serviceId;
+      if (svc) appState.booking.durationId = svc.defaultDuration;
+      renderCurrentPage();
+    }
+
+    function updateBookingField(field, value) {
+      appState.booking[field] = value;
+      renderCurrentPage();
+    }
+
+    function updateClientField(field, value) {
+      appState.booking.client[field] = value;
+    }
+
+    function updateAddressField(field, value) {
+      appState.booking.address[field] = value;
+    }
+
+    function updatePetField(index, field, value) {
+      if (appState.booking.pets[index]) {
+        appState.booking.pets[index][field] = value;
+      }
+    }
+
+    function addPetProfile() {
+      appState.booking.pets.push({
+        id: Date.now(),
+        name: '',
+        species: 'Dog',
+        breed: '',
+        ageWeight: '',
+        temperament: 'Friendly & energetic',
+        careNotes: ''
+      });
+      renderCurrentPage();
+      showToast('Added another pet profile!');
+    }
+
+    function removePetProfile(index) {
+      if (appState.booking.pets.length > 1) {
+        appState.booking.pets.splice(index, 1);
+        renderCurrentPage();
+      }
+    }
+
+    function goToBookingStep(targetStep) {
+      if (targetStep < appState.booking.step) {
+        appState.booking.step = targetStep;
+        renderCurrentPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextBookingStep() {
+      const b = appState.booking;
+      if (b.step === 1) {
+        if (!b.date) {
+          showToast('Please select a preferred service date.', true);
+          return;
+        }
+        b.step = 2;
+      } else if (b.step === 2) {
+        if (!b.client.fullName.trim() || !b.client.phone.trim() || !b.client.email.trim()) {
+          showToast('Please enter your name, phone, and email to continue.', true);
+          return;
+        }
+        const missingPetName = b.pets.some(p => !p.name.trim());
+        if (missingPetName) {
+          showToast('Please give each pet profile a name!', true);
+          return;
+        }
+        b.step = 3;
+      } else if (b.step === 3) {
+        if (!b.address.street.trim() || !b.address.zip.trim()) {
+          showToast('Please enter your street address and ZIP code.', true);
+          return;
+        }
+        b.step = 4;
+      }
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confirmBookingSubmission() {
+      const b = appState.booking;
+      const pricing = calculateServicePrice(
+        b.serviceId,
+        b.durationId,
+        b.pets.length > 1 ? 'multi' : (b.pets[0]?.species.toLowerCase().includes('small') ? 'small' : 'dog'),
+        b.pets.length,
+        b.frequency
+      );
+
+      const refCode = 'HT-' + Math.floor(100000 + Math.random() * 900000);
+      b.confirmedBooking = {
+        refCode,
+        clientType: b.clientType,
+        clientName: b.client.fullName.trim(),
+        email: b.client.email.trim(),
+        serviceName: pricing.service.name,
+        durationLabel: pricing.duration.label,
+        date: b.date,
+        timeWindow: b.timeWindow,
+        petSummary: b.pets.map(p => `${p.name.trim()} (${p.species})`).join(', '),
+        address: `${b.address.street.trim()}, ${b.address.neighborhood} ${b.address.zip.trim()}`,
+        total: pricing.total
+      };
+
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Booking #${refCode} confirmed!`);
+    }
+
+    function resetBookingForm() {
+      appState.booking.step = 1;
+      appState.booking.confirmedBooking = null;
+      renderCurrentPage();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==========================================
+    // 6. INITIALIZE APP
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      updateActiveNav();
+      renderCurrentPage();
+    });
+  </script>
+</body>
+</html>
